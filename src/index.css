@@ -2,94 +2,63 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
-
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --foreground: 210 11% 15%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 210 11% 15%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 210 11% 15%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 316 20% 37%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 210 16% 96%;
+    --secondary-foreground: 210 11% 15%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 210 16% 96%;
+    --muted-foreground: 210 7% 46%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 316 20% 37%;
+    --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 354 70% 54%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 210 18% 89%;
+    --input: 210 18% 89%;
+    --ring: 316 20% 37%;
 
-    --radius: 0.5rem;
+    --radius: 0.25rem;
+
+    /* Odoo-specific tokens */
+    --odoo-navbar: 260 20% 16%;
+    --odoo-navbar-foreground: 0 0% 92%;
+    --odoo-success: 134 61% 41%;
+    --odoo-success-bg: 134 61% 93%;
+    --odoo-warning: 45 100% 51%;
+    --odoo-warning-bg: 45 100% 92%;
+    --odoo-danger: 354 70% 54%;
+    --odoo-danger-bg: 354 70% 93%;
+    --odoo-info: 188 78% 41%;
+    --odoo-info-bg: 188 78% 92%;
+    --odoo-purple: 316 20% 37%;
+    --odoo-purple-light: 316 20% 95%;
+    --odoo-kanban-bg: 210 20% 97%;
+    --odoo-view-bg: 0 0% 100%;
+    --odoo-control-panel: 0 0% 100%;
+    --odoo-form-label: 210 7% 46%;
 
     --sidebar-background: 0 0% 98%;
-
     --sidebar-foreground: 240 5.3% 26.1%;
-
     --sidebar-primary: 240 5.9% 10%;
-
     --sidebar-primary-foreground: 0 0% 98%;
-
     --sidebar-accent: 240 4.8% 95.9%;
-
     --sidebar-accent-foreground: 240 5.9% 10%;
-
     --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
 }
@@ -98,8 +67,92 @@ All colors MUST be HSL.
   * {
     @apply border-border;
   }
-
   body {
     @apply bg-background text-foreground;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+}
+
+@layer components {
+  .odoo-navbar {
+    @apply bg-[hsl(var(--odoo-navbar))] text-[hsl(var(--odoo-navbar-foreground))];
+    height: 46px;
+  }
+  .odoo-btn {
+    @apply px-3 py-1.5 rounded-sm text-sm font-medium transition-colors;
+  }
+  .odoo-btn-primary {
+    @apply odoo-btn bg-primary text-primary-foreground hover:opacity-90;
+  }
+  .odoo-btn-secondary {
+    @apply odoo-btn bg-secondary text-secondary-foreground hover:bg-border;
+  }
+  .odoo-badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+  .odoo-badge-success {
+    @apply odoo-badge bg-[hsl(var(--odoo-success-bg))] text-[hsl(var(--odoo-success))];
+  }
+  .odoo-badge-warning {
+    @apply odoo-badge bg-[hsl(var(--odoo-warning-bg))] text-[hsl(var(--odoo-warning))];
+  }
+  .odoo-badge-danger {
+    @apply odoo-badge bg-[hsl(var(--odoo-danger-bg))] text-[hsl(var(--odoo-danger))];
+  }
+  .odoo-badge-info {
+    @apply odoo-badge bg-[hsl(var(--odoo-info-bg))] text-[hsl(var(--odoo-info))];
+  }
+  .odoo-badge-muted {
+    @apply odoo-badge bg-secondary text-muted-foreground;
+  }
+  .odoo-control-panel {
+    @apply bg-[hsl(var(--odoo-control-panel))] border-b px-4 py-2;
+  }
+  .odoo-list-row {
+    @apply border-b hover:bg-[hsl(var(--odoo-purple-light))] cursor-pointer transition-colors text-sm;
+  }
+  .odoo-list-header {
+    @apply text-xs font-semibold text-muted-foreground uppercase tracking-wide bg-secondary;
+  }
+  .odoo-form-label {
+    @apply text-sm font-medium text-[hsl(var(--odoo-form-label))];
+  }
+  .odoo-form-value {
+    @apply text-sm text-foreground;
+  }
+  .odoo-smart-btn {
+    @apply flex flex-col items-center justify-center px-4 py-2 border-r hover:bg-[hsl(var(--odoo-purple-light))] cursor-pointer transition-colors;
+  }
+  .odoo-stat-card {
+    @apply bg-card rounded border p-4 flex flex-col gap-1;
+  }
+  .odoo-app-icon {
+    @apply w-16 h-16 rounded-lg flex items-center justify-center text-primary-foreground text-2xl font-bold cursor-pointer hover:shadow-lg transition-all hover:scale-105;
+  }
+  .odoo-chatter {
+    @apply border-t mt-4 pt-4;
+  }
+  .odoo-breadcrumb {
+    @apply flex items-center gap-1 text-sm;
+  }
+  .odoo-breadcrumb a {
+    @apply text-primary hover:underline;
+  }
+  .odoo-search-bar {
+    @apply flex items-center border rounded bg-card px-3 py-1.5 text-sm gap-2;
+  }
+  .odoo-kanban-card {
+    @apply bg-card rounded border p-3 cursor-pointer hover:shadow-md transition-shadow;
+  }
+  .odoo-sidebar-menu {
+    @apply flex flex-col gap-0.5 py-2;
+  }
+  .odoo-sidebar-item {
+    @apply px-4 py-1.5 text-sm cursor-pointer hover:bg-[hsl(var(--odoo-purple-light))] rounded-sm transition-colors;
+  }
+  .odoo-sidebar-item-active {
+    @apply odoo-sidebar-item bg-[hsl(var(--odoo-purple-light))] text-primary font-medium;
   }
 }
