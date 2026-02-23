@@ -47,6 +47,21 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        odoo: {
+          navbar: "hsl(var(--odoo-navbar))",
+          "navbar-fg": "hsl(var(--odoo-navbar-foreground))",
+          success: "hsl(var(--odoo-success))",
+          "success-bg": "hsl(var(--odoo-success-bg))",
+          warning: "hsl(var(--odoo-warning))",
+          "warning-bg": "hsl(var(--odoo-warning-bg))",
+          danger: "hsl(var(--odoo-danger))",
+          "danger-bg": "hsl(var(--odoo-danger-bg))",
+          info: "hsl(var(--odoo-info))",
+          "info-bg": "hsl(var(--odoo-info-bg))",
+          purple: "hsl(var(--odoo-purple))",
+          "purple-light": "hsl(var(--odoo-purple-light))",
+          "kanban-bg": "hsl(var(--odoo-kanban-bg))",
+        },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
@@ -65,20 +80,12 @@ export default {
       },
       keyframes: {
         "accordion-down": {
-          from: {
-            height: "0",
-          },
-          to: {
-            height: "var(--radix-accordion-content-height)",
-          },
+          from: { height: "0" },
+          to: { height: "var(--radix-accordion-content-height)" },
         },
         "accordion-up": {
-          from: {
-            height: "var(--radix-accordion-content-height)",
-          },
-          to: {
-            height: "0",
-          },
+          from: { height: "var(--radix-accordion-content-height)" },
+          to: { height: "0" },
         },
       },
       animation: {
