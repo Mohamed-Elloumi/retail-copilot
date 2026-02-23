@@ -64,11 +64,7 @@ export interface CopilotRecommendation {
   recommendation: 'commander' | 'promotion' | 'transfert' | 'ajuster_seuil';
   quantity: number;
   impact: string;
-<<<<<<< HEAD
   status: 'draft' | 'to_validate' | 'approved' | 'executed' | 'rejected';
-=======
-  status: 'draft' | 'to_validate' | 'approved' | 'executed';
->>>>>>> 282c3eb5e9f09ab6b4313788b71d5f8d16fa7fcd
   role: string;
   details: string;
 }
@@ -208,10 +204,7 @@ export const statusLabels: Record<string, string> = {
   to_validate: "À valider",
   approved: "Approuvé",
   executed: "Exécuté",
-<<<<<<< HEAD
   rejected: "Rejeté",
-=======
->>>>>>> 282c3eb5e9f09ab6b4313788b71d5f8d16fa7fcd
   running: "En cours",
   pending: "En attente",
   error: "Erreur",
@@ -231,10 +224,7 @@ export const statusColors: Record<string, string> = {
   to_validate: "warning",
   approved: "success",
   executed: "success",
-<<<<<<< HEAD
   rejected: "danger",
-=======
->>>>>>> 282c3eb5e9f09ab6b4313788b71d5f8d16fa7fcd
   running: "info",
   pending: "muted",
   error: "danger",

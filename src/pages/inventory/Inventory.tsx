@@ -2,8 +2,7 @@ import { OdooLayout } from "@/components/odoo/OdooLayout";
 import { OdooBreadcrumb } from "@/components/odoo/OdooBreadcrumb";
 import { OdooSearchBar } from "@/components/odoo/OdooSearchBar";
 import { StatusBadge } from "@/components/odoo/StatusBadge";
-<<<<<<< HEAD
-import { products, stockMoves, copilotRecommendations } from "@/data/mockData";
+import { products, stockMoves, copilotRecommendations, dashboardKPIs } from "@/data/mockData";
 import type { Product, CopilotRecommendation } from "@/data/mockData";
 import { InventoryTable } from "@/features/inventory/InventoryTable";
 import { CopilotSuggestionsPanel } from "@/features/copilot/CopilotSuggestionsPanel";
@@ -18,42 +17,20 @@ import {
 } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import { Bot } from "lucide-react";
-import { dashboardKPIs } from "@/data/mockData";
 
 const menuItems = [
   { label: "Stock produits", to: "/inventory" },
   { label: "Opérations", to: "/inventory/operations" },
-  { label: "Réceptions", to: "/inventory/receipts" },
-  { label: "Livraisons", to: "/inventory/deliveries" },
-  { label: "Transferts internes", to: "/inventory/internal" },
-=======
-import { stockMoves } from "@/data/mockData";
-import { useState } from "react";
-
-const menuItems = [
-  { label: "Réceptions", to: "/inventory" },
-  { label: "Livraisons", to: "/inventory/deliveries" },
-  { label: "Transferts internes", to: "/inventory/internal" },
-  { label: "Produits", to: "/inventory/products" },
->>>>>>> 282c3eb5e9f09ab6b4313788b71d5f8d16fa7fcd
   { label: "Réapprovisionnement", to: "/inventory/replenishment" },
   { label: "Reporting", to: "/inventory/reporting" },
 ];
 
-<<<<<<< HEAD
 const typeLabel = (t: string) =>
-  t === "receipt"
-    ? "Réception"
-    : t === "delivery"
-      ? "Livraison"
-      : "Transfert interne";
+  t === "receipt" ? "Réception" : t === "delivery" ? "Livraison" : "Transfert interne";
 
 export default function Inventory() {
   const location = useLocation();
-  const isOperationsView = location.pathname.includes("/operations") || 
-    location.pathname.includes("/receipts") || 
-    location.pathname.includes("/deliveries") || 
-    location.pathname.includes("/internal");
+  const isOperationsView = location.pathname.includes("/operations");
 
   const [search, setSearch] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("all");
@@ -61,7 +38,8 @@ export default function Inventory() {
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
   const [copilotOpen, setCopilotOpen] = useState(false);
   const [copilotProduct, setCopilotProduct] = useState<Product | null>(null);
-  const [recommendations, setRecommendations] = useState<CopilotRecommendation[]>(copilotRecommendations);
+  const [recommendations, setRecommendations] =
+    useState<CopilotRecommendation[]>(copilotRecommendations);
 
   const [opsSearch, setOpsSearch] = useState("");
   const [opsTypeFilter, setOpsTypeFilter] = useState("all");
@@ -125,9 +103,7 @@ export default function Inventory() {
   };
 
   const handleUpdateRecommendation = (id: number, status: CopilotRecommendation["status"]) => {
-    setRecommendations((prev) =>
-      prev.map((r) => (r.id === id ? { ...r, status } : r))
-    );
+    setRecommendations((prev) => prev.map((r) => (r.id === id ? { ...r, status } : r)));
   };
 
   if (isOperationsView) {
@@ -186,23 +162,10 @@ export default function Inventory() {
       </OdooLayout>
     );
   }
-=======
-export default function Inventory() {
-  const [search, setSearch] = useState("");
-  const [typeFilter, setTypeFilter] = useState<string>("all");
-  const filtered = stockMoves.filter(m => {
-    const matchSearch = m.reference.toLowerCase().includes(search.toLowerCase());
-    const matchType = typeFilter === "all" || m.type === typeFilter;
-    return matchSearch && matchType;
-  });
-
-  const typeLabel = (t: string) => t === "receipt" ? "Réception" : t === "delivery" ? "Livraison" : "Transfert interne";
->>>>>>> 282c3eb5e9f09ab6b4313788b71d5f8d16fa7fcd
 
   return (
     <OdooLayout menuItems={menuItems}>
       <div className="odoo-control-panel flex items-center gap-3 flex-wrap">
-<<<<<<< HEAD
         <OdooBreadcrumb items={[{ label: "Stock" }, { label: "Produits" }]} />
         <div className="flex-1" />
         <div className="flex items-center gap-2 flex-wrap">
@@ -263,45 +226,6 @@ export default function Inventory() {
         recommendations={recommendations}
         onUpdateRecommendation={handleUpdateRecommendation}
       />
-=======
-        <OdooBreadcrumb items={[{ label: "Stock" }, { label: "Opérations" }]} />
-        <div className="flex-1" />
-        <div className="flex gap-1">
-          {["all", "receipt", "delivery", "internal"].map(t => (
-            <button key={t} onClick={() => setTypeFilter(t)} className={`px-2 py-1 text-xs rounded ${typeFilter === t ? 'bg-primary text-primary-foreground' : 'bg-secondary text-muted-foreground hover:text-foreground'}`}>
-              {t === "all" ? "Tous" : typeLabel(t)}
-            </button>
-          ))}
-        </div>
-        <OdooSearchBar placeholder="Rechercher..." onSearch={setSearch} />
-      </div>
-      <div className="p-4">
-        <div className="bg-card rounded border overflow-hidden">
-          <table className="w-full">
-            <thead><tr className="odoo-list-header">
-              <th className="text-left px-3 py-2">Référence</th>
-              <th className="text-left px-3 py-2">Type</th>
-              <th className="text-left px-3 py-2">De</th>
-              <th className="text-left px-3 py-2">Vers</th>
-              <th className="text-left px-3 py-2">Date</th>
-              <th className="text-center px-3 py-2">Statut</th>
-            </tr></thead>
-            <tbody>
-              {filtered.map(m => (
-                <tr key={m.id} className="odoo-list-row">
-                  <td className="px-3 py-2 font-medium text-primary">{m.reference}</td>
-                  <td className="px-3 py-2 text-xs">{typeLabel(m.type)}</td>
-                  <td className="px-3 py-2">{m.from}</td>
-                  <td className="px-3 py-2">{m.to}</td>
-                  <td className="px-3 py-2">{m.date}</td>
-                  <td className="px-3 py-2 text-center"><StatusBadge status={m.status} /></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
->>>>>>> 282c3eb5e9f09ab6b4313788b71d5f8d16fa7fcd
     </OdooLayout>
   );
 }
